@@ -55,6 +55,11 @@ jobs:
         with:
           path: '_site'
 
+
+      - name: Wait for artifact to become available
+        run: sleep 10
+
+
       - name: Deploy website
         id: deployment
         uses: actions/deploy-pages@v4
