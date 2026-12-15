@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - 'Spletne Strani/**/*.html'
+      - 'Spletne Strani/**/**/*.html'
       - 'Spletne Strani/styles/*.css'
       - 'Spletne Strani/assets/*.png'
       - '.github/workflows/**'
