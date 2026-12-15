@@ -38,11 +38,14 @@ jobs:
           mkdir -p _site
 
           cp "Spletne Strani/src/app/index.html" _site/
-          cp -R "Spletne Strani/src/Imago" _site/
+          cp -R "Spletne Strani/src/lmao" _site/
           cp -R "Spletne Strani/src/login" _site/
           cp -R "Spletne Strani/src/register" _site/
           cp -R "Spletne Strani/src/styles" _site/
           cp -R "Spletne Strani/assets" _site/
+
+          echo "Website files prepared:"
+          find _site -type f
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
