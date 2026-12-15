@@ -41,7 +41,12 @@ jobs:
           cp -R "Spletne Strani/assets" _site/
           cp -R "Spletne Strani/src" _site/
 
-          cp "Spletne Strani/src/app/index.html" _site/index.html
+          sed \
+            -e 's|../styles/styles.css|src/styles/styles.css|g' \
+            -e 's|../login/login.html|src/login/login.html|g' \
+            -e 's|../register/register.html|src/register/register.html|g' \
+            -e 's|../../assets/|assets/|g' \
+            "Spletne Strani/src/app/index.html" > _site/index.html
 
           echo "Website files prepared:"
           find _site -type f
