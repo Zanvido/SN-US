@@ -7,8 +7,8 @@ on:
       - main
     paths:
       - 'Spletne Strani/**/*.html'
-      - 'Spletne Strani/**/**/*.css'
-      - 'Spletne Strani/assets/**'
+      - 'Spletne Strani/styles/*.css'
+      - 'Spletne Strani/assets/*.png'
       - '.github/workflows/**'
   workflow_dispatch:
 
