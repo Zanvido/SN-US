@@ -1,0 +1,66 @@
+body {
+  margin: 0;
+  padding: 28px;
+  background: #202326;
+  color: #ffffff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__name {
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: -0.07em;
+}
+
+.brand__name span,
+h2 em {
+  color: #f07832;
+  font-style: normal;
+}
+
+.brand__tagline {
+  margin-top: 5px;
+  color: #c0c6cb;
+  font-size: 0.68rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 36px);
+}
+
+.main-nav a {
+  position: relative;
+  padding: 8px 0;
+  color: #c0c6cb;
+  font-size: 0.78rem;
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+  color: #ffffff;
+}
+
+.site-header {
+  min-height: 86px;
+  padding: 18px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  border-bottom: 1px solid #50575e;
+  background: #343a40;
+}
+
+h1 {
+    font-size:5em;
+}
+
