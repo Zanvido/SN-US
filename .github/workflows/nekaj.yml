@@ -6,8 +6,8 @@ on:
     branches:
       - main
     paths:
-      - 'Spletne Strani/**/*.html'
-      - 'Spletne Strani/**/*.css'
+      - 'Spletne Strani/src/**/*.html'
+      - 'Spletne Strani/src/**/*.css'
       - 'Spletne Strani/assets/**'
       - '.github/workflows/**'
   workflow_dispatch:
@@ -36,14 +36,22 @@ jobs:
       - name: Prepare website files
         run: |
           mkdir -p _site
-          cp -R "Spletne Strani/src/app/." _site/
-          cp -R "Spletne Strani/assets" _site/assets
+
+          cp "Spletne Strani/src/app/index.html" _site/
+          cp -R "Spletne Strani/src/Lmao" _site/
+          cp -R "Spletne Strani/src/login" _site/
+          cp -R "Spletne Strani/src/register" _site/
+          cp -R "Spletne Strani/src/styles" _site/
+          cp -R "Spletne Strani/assets" _site/
+
+          echo "Website files prepared:"
+          find _site -type f
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
       - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: '_site'
 
