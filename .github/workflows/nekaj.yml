@@ -41,12 +41,21 @@ jobs:
           cp -R "Spletne Strani/assets" _site/
           cp -R "Spletne Strani/src" _site/
 
-          sed \
-            -e 's|../styles/styles.css|src/styles/styles.css|g' \
-            -e 's|../login/login.html|src/login/login.html|g' \
-            -e 's|../register/register.html|src/register/register.html|g' \
-            -e 's|../../assets/|assets/|g' \
-            "Spletne Strani/src/app/index.html" > _site/index.html
+          python3 -c '
+          from pathlib import Path
+
+          source = Path("Spletne Strani/src/app/index.html")
+          output = Path("_site/index.html")
+
+          html = source.read_text(encoding="utf-8")
+
+          html = html.replace("../styles/styles.css", "src/styles/styles.css")
+          html = html.replace("../login/login.html", "src/login/login.html")
+          html = html.replace("../register/register.html", "src/register/register.html")
+          html = html.replace("../../assets/", "assets/")
+
+          output.write_text(html, encoding="utf-8")
+          '
 
           echo "Website files prepared:"
           find _site -type f
