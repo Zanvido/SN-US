@@ -33,19 +33,19 @@ jobs:
       - name: Get repository files
         uses: actions/checkout@v4
 
+
       - name: Prepare website files
         run: |
           mkdir -p _site
 
-          cp "Spletne Strani/src/app/index.html" _site/
-          cp -R "Spletne Strani/src/lmao" _site/
-          cp -R "Spletne Strani/src/login" _site/
-          cp -R "Spletne Strani/src/register" _site/
-          cp -R "Spletne Strani/src/styles" _site/
           cp -R "Spletne Strani/assets" _site/
+          cp -R "Spletne Strani/src" _site/
+
+          cp "Spletne Strani/src/app/index.html" _site/index.html
 
           echo "Website files prepared:"
           find _site -type f
+
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
