@@ -1,0 +1,100 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\title{SN\&US -- dokumentacija spletne strani}
+\author{Žan Vidovič \\ Marcel Smolar}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Predstavitev}
+SN\&US (\emph{Simply New \& United Security}) je spletna predstavitev storitev s področja kibernetske varnosti. Obiskovalcu predstavi penetracijsko testiranje, obrambno kibernetsko varnost in varnostne preglede. Spletna stran vključuje domačo stran ter strani za prijavo in registracijo. Storitve in kontaktni poziv sta predstavljena na domači strani.
+
+\section{Strani in navigacija}
+Glavna navigacija povezuje domačo stran, prijavo, registracijo in kontaktni del domače strani. Vsebina domače strani je razdeljena na uvodni del, pregled storitev in poziv k povpraševanju. Povezave v nogi vodijo do razdelkov Storitve in Kontakt ter do povezav Pomoč in Zasebnost.
+
+\begin{description}
+  \item[Domača stran (\texttt{index.html})] Predstavi SN\&US z naslovom »Varnost. Preprostost. Enotnost.«, kratkim opisom ponudbe in karticami treh storitev. Gumb »Oglej si storitve« pomakne obiskovalca do storitev, kontaktni poziv pa do kontaktnega razdelka. Prikazana je na sliki~\ref{fig:index}.
+  \item[Prijava (\texttt{login.html})] Obiskovalec vnese e-poštni naslov in geslo. Povezava pod obrazcem vodi na registracijo, povezava za pozabljeno geslo pa na trenutno nadomestno stran (slika~\ref{fig:login}).
+  \item[Registracija (\texttt{register.html})] Obrazec je namenjen vnosu imena, priimka, e-poštnega naslova in gesla. Povezava pod obrazcem vodi nazaj na prijavo (slika~\ref{fig:register}).
+\end{description}
+
+Obrazci so del statične strani. Za dejansko prijavo ali registracijo bi bil potreben strežniški del, ki v tej zasnovi ni opisan.
+
+\section{Tehnični opis}
+\subsection{Struktura projekta}
+Glavne mape in datoteke spletnega dela projekta so:
+
+\begin{center}
+\begin{tabular}{p{0.44\linewidth}p{0.49\linewidth}}
+\textbf{Pot} & \textbf{Namen} \\
+\hline
+\texttt{Spletne Strani/src/app/index.html} & Domača stran in pregled storitev. \\
+\texttt{Spletne Strani/src/styles/styles.css} & Skupna pravila oblikovanja strani. \\
+\texttt{Spletne Strani/src/login/login.html} & Obrazec in vsebina za prijavo. \\
+\texttt{Spletne Strani/src/register/register.html} & Obrazec za registracijo. \\
+\texttt{Spletne Strani/src/lmao/lmao.html} & Začasna ciljna stran povezave za pozabljeno geslo. \\
+\texttt{Spletne Strani/src/lmao/lmao.css} & Slogi strani za pozabljeno geslo. \\
+\texttt{Spletne Strani/assets/} & Slikovne datoteke, uporabljene na strani. \\
+\texttt{.github/workflows/nekaj.yml} & GitHub Actions potek za pripravo in objavo strani na GitHub Pages. \\
+\texttt{Screenshots/} & Posnetki zaslona dejanskih strani, vključeni v dokumentacijo. \\
+\texttt{dokumentacija.tex} & Izvorna datoteka te dokumentacije. \\
+\end{tabular}
+\end{center}
+
+\subsection{Tehnologije in orodja}
+Strani so pripravljene v HTML-ju, oblikovanje je zapisano v CSS-datotekah. Slikovno gradivo je v formatu PNG. Git se uporablja za različicenje in skupinsko delo prek vej, repozitorij pa je gostovan na GitHubu. Datoteka v mapi \texttt{.github/workflows/} določa avtomatiziran potek za GitHub Pages. Ta dokumentacija je napisana v LaTeXu.
+
+\section{Prenos in ogled na lokalnem računalniku}
+Repozitorij prenesemo prek terminala z ukazom:
+\begin{lstlisting}
+git clone https://github.com/Zanvido/SN-US.git
+\end{lstlisting}
+Za lokalni ogled statične strani potrebujemo nameščen brskalinik in na datoteko samo 2-krat kliknemo ali zaženemo preko VScode z razširitvijo Live Server.
+
+\section{Navodila za obiskovalca}
+Na domači strani obiskovalec prebere predstavitev in se pomakne do treh storitev ali kontaktnega poziva. Z navigacijo odpre prijavo ali registracijo. Obstoječi uporabnik vnese e-pošto in geslo na strani Prijava; novi uporabnik vnese zahtevane podatke na strani Registracija. Povezava za pozabljeno geslo trenutno vodi na nadomestno stran. Obrazci so prikazani, vendar brez strežniške podpore ne obdelajo podatkov.
+
+\section{Posnetki zaslona}
+Slike~\ref{fig:index}--\ref{fig:register} prikazujejo dejanske HTML strani, odprte v brskalniku.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{Screenshots/index.png}
+\caption{Posnetek dejanske domače strani SN\&US.}
+\label{fig:index}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{Screenshots/login.png}
+\caption{Posnetek dejanske strani za prijavo uporabnika.}
+\label{fig:login}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{Screenshots/register.png}
+\caption{Posnetek dejanske strani za registracijo uporabnika.}
+\label{fig:register}
+\end{figure}
+
+\end{document}
