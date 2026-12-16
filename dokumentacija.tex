@@ -8,16 +8,19 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{hyperref}
+\usepackage{array}
 \usepackage{enumitem}
 \usepackage{listings}
 \usepackage{xcolor}
 
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\urlstyle{tt}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
 \setlist{itemsep=2pt,topsep=3pt}
 
 \title{SN\&US -- dokumentacija spletne strani}
-\author{Žan Vidovič \\ Marcel Smolar}
+\author{zan.vidovic1@student.um.si Žan Vidovič \\ marcel.smolar@student.um.si Marcel Smolar}
 \date{\today}
 
 \begin{document}
@@ -44,31 +47,33 @@ Obrazci so del statične strani. Za dejansko prijavo ali registracijo bi bil pot
 Glavne mape in datoteke spletnega dela projekta so:
 
 \begin{center}
-\begin{tabular}{p{0.44\linewidth}p{0.49\linewidth}}
+{\footnotesize
+\begin{tabular}{@{}L{0.48\linewidth}L{0.49\linewidth}@{}}
 \textbf{Pot} & \textbf{Namen} \\
 \hline
-\texttt{Spletne Strani/src/app/index.html} & Domača stran in pregled storitev. \\
-\texttt{Spletne Strani/src/styles/styles.css} & Skupna pravila oblikovanja strani. \\
-\texttt{Spletne Strani/src/login/login.html} & Obrazec in vsebina za prijavo. \\
-\texttt{Spletne Strani/src/register/register.html} & Obrazec za registracijo. \\
-\texttt{Spletne Strani/src/lmao/lmao.html} & Začasna ciljna stran povezave za pozabljeno geslo. \\
-\texttt{Spletne Strani/src/lmao/lmao.css} & Slogi strani za pozabljeno geslo. \\
-\texttt{Spletne Strani/assets/} & Slikovne datoteke, uporabljene na strani. \\
-\texttt{.github/workflows/nekaj.yml} & GitHub Actions potek za pripravo in objavo strani na GitHub Pages. \\
-\texttt{Screenshots/} & Posnetki zaslona dejanskih strani, vključeni v dokumentacijo. \\
-\texttt{dokumentacija.tex} & Izvorna datoteka te dokumentacije. \\
+\path{Spletne Strani/src/app/index.html} & Domača stran in pregled storitev. \\
+\path{Spletne Strani/src/styles/styles.css} & Skupna pravila oblikovanja strani. \\
+\path{Spletne Strani/src/login/login.html} & Obrazec in vsebina za prijavo. \\
+\path{Spletne Strani/src/register/register.html} & Obrazec za registracijo. \\
+\path{Spletne Strani/src/lmao/lmao.html} & Začasna ciljna stran povezave za pozabljeno geslo. \\
+\path{Spletne Strani/src/lmao/lmao.css} & Slogi strani za pozabljeno geslo. \\
+\path{Spletne Strani/assets/} & Slikovne datoteke, uporabljene na strani. \\
+\path{.github/workflows/nekaj.yml} & GitHub Actions potek za pripravo in objavo strani na GitHub Pages. \\
+\path{Screenshots/} & Posnetki zaslona dejanskih strani, vključeni v dokumentacijo. \\
+\path{dokumentacija.tex} & Izvorna datoteka te dokumentacije. \\
 \end{tabular}
+}
 \end{center}
 
 \subsection{Tehnologije in orodja}
-Strani so pripravljene v HTML-ju, oblikovanje je zapisano v CSS-datotekah. Slikovno gradivo je v formatu PNG. Git se uporablja za različicenje in skupinsko delo prek vej, repozitorij pa je gostovan na GitHubu. Datoteka v mapi \texttt{.github/workflows/} določa avtomatiziran potek za GitHub Pages. Ta dokumentacija je napisana v LaTeXu.
+Strani so pripravljene v HTML-ju, oblikovanje je zapisano v CSS-datotekah. Slikovno gradivo je v formatu PNG. Git se uporablja za različicenje in skupinsko delo prek vej, repozitorij pa je gostovan na GitHubu. Datoteka v mapi \texttt{.github/workflows/} določa avtomatiziran potek za GitHub Pages.
 
 \section{Prenos in ogled na lokalnem računalniku}
 Repozitorij prenesemo prek terminala z ukazom:
 \begin{lstlisting}
 git clone https://github.com/Zanvido/SN-US.git
 \end{lstlisting}
-Za lokalni ogled statične strani potrebujemo nameščen brskalinik in na datoteko samo 2-krat kliknemo ali zaženemo preko VScode z razširitvijo Live Server.
+Za lokalni ogled statične strani potrebujemo nameščen brskalinik in na datoteko samo 2-krat kliknemo.
 
 \section{Navodila za obiskovalca}
 Na domači strani obiskovalec prebere predstavitev in se pomakne do treh storitev ali kontaktnega poziva. Z navigacijo odpre prijavo ali registracijo. Obstoječi uporabnik vnese e-pošto in geslo na strani Prijava; novi uporabnik vnese zahtevane podatke na strani Registracija. Povezava za pozabljeno geslo trenutno vodi na nadomestno stran. Obrazci so prikazani, vendar brez strežniške podpore ne obdelajo podatkov.
