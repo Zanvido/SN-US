@@ -1,0 +1,40 @@
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[slovene]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\lstset{basicstyle=\ttfamily\small,breaklines=true,frame=single}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\title{SN\&US -- dokumentacija spletne strani}
+\author{Žan Vidovič \\ Marcel Smolar}
+\date{\today}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{Predstavitev}
+SN\&US (\emph{Simply New \& United Security}) je spletna predstavitev storitev s področja kibernetske varnosti. Obiskovalcu predstavi penetracijsko testiranje, obrambno kibernetsko varnost in varnostne preglede. Spletna stran vključuje domačo stran ter strani za prijavo in registracijo. Storitve in kontaktni poziv sta predstavljena na domači strani.
+
+\section{Strani in navigacija}
+Glavna navigacija povezuje domačo stran, prijavo, registracijo in kontaktni del domače strani. Vsebina domače strani je razdeljena na uvodni del, pregled storitev in poziv k povpraševanju. Povezave v nogi vodijo do razdelkov Storitve in Kontakt ter do povezav Pomoč in Zasebnost.
+
+\begin{description}
+  \item[Domača stran (\texttt{index.html})] Predstavi SN\&US z naslovom »Varnost. Preprostost. Enotnost.«, kratkim opisom ponudbe in karticami treh storitev. Gumb »Oglej si storitve« pomakne obiskovalca do storitev, kontaktni poziv pa do kontaktnega razdelka. Prikazana je na sliki~\ref{fig:index}.
+  \item[Prijava (\texttt{login.html})] Obiskovalec vnese e-poštni naslov in geslo. Povezava pod obrazcem vodi na registracijo, povezava za pozabljeno geslo pa na trenutno nadomestno stran (slika~\ref{fig:login}).
+  \item[Registracija (\texttt{register.html})] Obrazec je namenjen vnosu imena, priimka, e-poštnega naslova in gesla. Povezava pod obrazcem vodi nazaj na prijavo (slika~\ref{fig:register}).
+\end{description}
+
+Obrazci so del statične strani. Za dejansko prijavo ali registracijo bi bil potreben strežniški del, ki v tej zasnovi ni opisan.
